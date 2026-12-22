@@ -1,4 +1,4 @@
-# AirVerse React frontend
+# Airverse React frontend
 
 ## Use with your existing Vite project
 1. Stop the frontend dev server with Ctrl+C.
