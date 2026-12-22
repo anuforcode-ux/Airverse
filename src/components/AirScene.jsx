@@ -1,0 +1,6 @@
+import {Canvas,useFrame} from "@react-three/fiber";
+import {Float,Points,PointMaterial} from "@react-three/drei";
+import {useMemo,useRef} from "react";
+function Ribbon(){const ref=useRef();useFrame((s,d)=>{if(ref.current){ref.current.rotation.y+=d*.12;ref.current.rotation.x=Math.sin(s.clock.elapsedTime*.25)*.18;}});return <Float speed={1.1} rotationIntensity={.2} floatIntensity={.4}><mesh ref={ref} scale={[1.2,.75,.75]}><torusKnotGeometry args={[1,.25,180,24,2,5]}/><meshPhysicalMaterial color="#A8D8B0" roughness={.12} metalness={.08} transmission={.72} thickness={1} transparent opacity={.9} clearcoat={1}/></mesh></Float>}
+function Dust(){const ref=useRef();const positions=useMemo(()=>{const a=new Float32Array(1400);for(let i=0;i<1400;i++)a[i]=(Math.random()-.5)*7;return a},[]);useFrame((s,d)=>{if(ref.current)ref.current.rotation.y+=d*.02});return <Points ref={ref} positions={positions} stride={3}><PointMaterial transparent color="#80B98B" size={.025} opacity={.65} depthWrite={false}/></Points>}
+export default function AirScene({className=""}){return <div className={className}><Canvas camera={{position:[0,0,5.5],fov:45}} dpr={[1,1.5]}><ambientLight intensity={1.4}/><directionalLight position={[3,4,5]} intensity={2}/><pointLight position={[-3,-2,2]} intensity={1.4} color="#B4E0B8"/><Ribbon/><Dust/></Canvas></div>}
